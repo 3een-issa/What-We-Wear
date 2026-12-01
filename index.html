@@ -96,6 +96,75 @@ main {
 }
 </style>
 
+
+<style id="mobile-scroll-fix-v2">
+/* Mobile: make BODY the actual scroll container (not just the html element). */
+@media (max-width: 767px) {
+  html {
+    height: 100% !important;
+    min-height: 100% !important;
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+  }
+  body {
+    position: relative !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100vh !important;
+    max-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain !important;
+    touch-action: pan-y pinch-zoom !important;
+  }
+  body > header {
+    position: fixed !important;
+  }
+  main, footer {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    touch-action: pan-y pinch-zoom !important;
+  }
+  /* Keep vertical swipe gestures available across the page. */
+  body * {
+    touch-action: pan-y pinch-zoom;
+  }
+  input, textarea, select, button, a {
+    touch-action: manipulation;
+  }
+}
+</style>
+<script id="mobile-scroll-runtime-fix">
+(function () {
+  function enableMobilePageScroll() {
+    if (!window.matchMedia || !window.matchMedia('(max-width: 767px)').matches) return;
+    var html = document.documentElement;
+    var body = document.body;
+    if (!html || !body) return;
+    html.style.setProperty('height', '100%', 'important');
+    html.style.setProperty('overflow', 'hidden', 'important');
+    body.style.setProperty('position', 'relative', 'important');
+    body.style.setProperty('height', '100dvh', 'important');
+    body.style.setProperty('min-height', '0', 'important');
+    body.style.setProperty('overflow-y', 'auto', 'important');
+    body.style.setProperty('overflow-x', 'hidden', 'important');
+    body.style.setProperty('-webkit-overflow-scrolling', 'touch', 'important');
+    body.style.setProperty('touch-action', 'pan-y pinch-zoom', 'important');
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enableMobilePageScroll, { once: true });
+  } else {
+    enableMobilePageScroll();
+  }
+  window.addEventListener('resize', enableMobilePageScroll, { passive: true });
+  window.addEventListener('orientationchange', enableMobilePageScroll, { passive: true });
+})();
+</script>
+
 </head>
 
 
