@@ -16,12 +16,23 @@
 <style>
 @layer base {
     html, body { margin: 0; padding: 0; }
-    body { overscroll-behavior: none; }
+    body { overscroll-behavior-y: auto; }
     main>:first-child { margin-top: 0 !important; }
     main>:last-child { margin-bottom: 0 !important; }
 }
 ::-webkit-scrollbar { display: none; }
-html, body { overflow-x: hidden; }
+html, body {
+    overflow-x: hidden;
+    overflow-y: auto !important;
+    min-height: 100%;
+}
+body {
+    height: auto !important;
+    touch-action: pan-y;
+}
+main {
+    overflow: visible;
+}
 @media (max-width: 767px) { input, textarea { font-size: 16px !important; } }
 .fade { animation: fd .35s ease; }
 @keyframes fd { from { opacity: .3; transform: translateY(3px); } to { opacity: 1; transform: none; } }
@@ -34,6 +45,57 @@ html, body { overflow-x: hidden; }
 
 <!-- إعدادات Tailwind: الألوان، الخطوط، أحجام النصوص (عدّل الألوان من هون) -->
 <script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-tertiary-fixed-variant":"#4c463c","error":"#ba1a1a","tertiary-fixed-dim":"#cec5b8","primary":"#1f1c19","primary-fixed":"#e8e1db","inverse-primary":"#ccc5c0","surface-container-low":"#fff2e2","tertiary-container":"#363128","background":"#fff8f3","error-container":"#ffdad6","surface-variant":"#eee1d1","on-error":"#ffffff","on-secondary-fixed":"#121e13","tertiary-fixed":"#ebe1d4","surface-bright":"#fff8f3","surface-container":"#f9ecdc","on-tertiary":"#ffffff","surface-tint":"#625e59","on-secondary":"#ffffff","secondary-fixed":"#d7e7d4","surface-container-high":"#f3e6d6","on-tertiary-container":"#a0998d","outline":"#7c766e","on-surface-variant":"#4b463f","primary-fixed-dim":"#ccc5c0","surface-container-highest":"#eee1d1","secondary":"#546253","inverse-surface":"#362f25","primary-container":"#34312d","tertiary":"#201c14","on-primary-fixed":"#1e1b18","outline-variant":"#cdc5bc","on-primary-container":"#9e9993","on-background":"#211b11","on-primary-fixed-variant":"#4a4642","surface-container-lowest":"#ffffff","secondary-container":"#d7e7d4","on-error-container":"#93000a","on-primary":"#ffffff","on-secondary-fixed-variant":"#3d4a3c","on-tertiary-fixed":"#1f1b13","on-surface":"#211b11","on-secondary-container":"#5a6859","surface-dim":"#e5d8c9","inverse-on-surface":"#fcefdf","surface":"#fff8f3","secondary-fixed-dim":"#bbcbb8"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-md":"1rem","gutter":"1.5rem","space-xs":"0.25rem","space-lg":"1.5rem","space-sm":"0.5rem","margin":"3rem","space-xl":"2.5rem","margin-mobile":"1.25rem","gutter-mobile":"1rem"},"fontFamily":{"headline-md":["Playfair Display"],"body-md":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-lg":["Playfair Display"],"label-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-display-mobile":["Playfair Display"],"label-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Playfair Display"],"headline-display":["Playfair Display"],"headline-sm":["Playfair Display"]},"fontSize":{"headline-md":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-md":["15px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"20px","letterSpacing":"0.005em","fontWeight":"400"}],"headline-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.015em","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.06em","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","letterSpacing":"-0.005em","fontWeight":"400"}],"headline-display-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"400"}],"headline-display":["56px",{"lineHeight":"64px","letterSpacing":"-0.02em","fontWeight":"400"}],"headline-sm":["22px",{"lineHeight":"28px","letterSpacing":"0em","fontWeight":"600"}]}}}}</script>
+
+<style id="reliable-page-scrolling">
+/* Reliable document scrolling on desktop and mobile */
+html {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: scroll !important;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+body {
+  position: static !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+  overscroll-behavior-y: auto !important;
+  touch-action: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+body, main, #app, #root {
+  overscroll-behavior-y: auto !important;
+}
+main {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+@media (max-width: 767px) {
+  html {
+    overflow-y: scroll !important;
+    scroll-behavior: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  body {
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow-y: visible !important;
+    touch-action: auto !important;
+  }
+  /* Do not trap vertical gestures inside page sections/cards. */
+  section, main, footer {
+    touch-action: pan-y pinch-zoom;
+  }
+}
+</style>
+
 </head>
 
 
