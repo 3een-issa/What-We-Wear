@@ -21,8 +21,12 @@
     main>:last-child { margin-bottom: 0 !important; }
 }
 ::-webkit-scrollbar { display: none; }
+html, body { overflow-x: hidden; }
+@media (max-width: 767px) { input, textarea { font-size: 16px !important; } }
 .fade { animation: fd .35s ease; }
 @keyframes fd { from { opacity: .3; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.bot-msg { overflow-wrap: anywhere; }
+.bot-msg table, .bot-msg pre { display: block; max-width: 100%; overflow-x: auto; }
 </style>
 
 <!-- مكتبة Tailwind -->
@@ -37,50 +41,61 @@
 
 <!-- 2) HEADER  —  الشريط العلوي (لوغو + ناف بار + إشعارات + بروفايل)-->
 <header class="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-    <div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6">
+    <div class="h-16 sm:h-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 sm:gap-6">
 
-        <!-- 2.1 اللوغو + اسم الموقع -->
-        <div class="flex items-center gap-3 flex-shrink-0">
-            <img alt="What We Wear Editorial Wordmark Logo" class="h-8 w-auto object-contain" src="./image/logo.png">
-            <a class="flex flex-col text-left" data-path="home" href="#">
-                <span class="font-headline-sm text-headline-sm text-primary tracking-tight">What We Wear</span>
-            </a>
-        </div>
+        <!-- اللوغو -->
+        <a class="flex items-center gap-2 sm:gap-3 flex-shrink-0" href="./index.html">
+            <img alt="Logo" class="h-7 sm:h-8 w-auto object-contain" src="./image/logo.png">
+            <span class="font-headline-sm text-[18px] sm:text-headline-sm text-primary tracking-tight">What We Wear</span>
+        </a>
 
-        <!-- 2.2 الناف بار — الصفحة الحالية: Home (الخلفية الغامقة) -->
+        <!-- ناف بار الشاشات الكبيرة -->
         <nav class="hidden md:flex items-center gap-2">
-            <a aria-current="page" class="bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-full px-4 py-2 transition-all" data-path="home" href="./index.html">Home</a>
-            <a class="px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="stylist" href="./Ai.html">AI Stylist</a>
-            <a class="px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="wardrobe" href="#">My Wardrobe</a>
-            <a class="px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="planner" href="#">Outfit Planner</a>
+            <!-- الرابط الحالي: bg-primary-container ... / الباقي: text-on-surface-variant ... -->
+            <a class="px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="./index.html">Home</a>
+            <a class="bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-full px-4 py-2 transition-all" href="./Ai.html">AI Stylist</a>
+            <a class="px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#">My Wardrobe</a>
+            <a class="px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#">Outfit Planner</a>
         </nav>
 
-        <!-- 2.3 يمين الهيدر: إشعارات + صورة البروفايل -->
-        <div class="flex items-center gap-4 flex-shrink-0">
-            <button aria-label="Notifications" class="relative p-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+        <!-- يمين: إشعارات + بروفايل + زر الهامبرغر -->
+        <div class="flex items-center gap-1 sm:gap-4 flex-shrink-0">
+            <button class="hidden sm:flex relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container" type="button">
                 <span class="material-symbols-outlined text-base">notifications</span>
-                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary"></span>
             </button>
-            <a class="relative flex items-center p-0.5 rounded-full ring-1 ring-outline-variant hover:ring-primary transition-all" data-path="profile" href="#">
+            <a class="flex items-center p-0.5 rounded-full ring-1 ring-outline-variant" href="#">
                 <img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="./image/logo.png">
             </a>
+            <button id="menuBtn" aria-label="Menu" class="md:hidden p-2 rounded-full text-primary hover:bg-surface-container" type="button">
+                <span class="material-symbols-outlined text-2xl" id="menuIcon">menu</span>
+            </button>
         </div>
+    </div>
+
+    <!-- قائمة الموبايل -->
+    <div id="mobileMenu" class="hidden md:hidden absolute top-16 sm:top-20 left-0 right-0 bg-background/95 backdrop-blur-xl border-t border-outline-variant/40 shadow-lg">
+        <nav class="flex flex-col gap-1 p-3">
+            <a class="block px-4 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high" href="./index.html">Home</a>
+            <a class="block px-4 py-3 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg" href="./Ai.html">AI Stylist</a>
+            <a class="block px-4 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high" href="#">My Wardrobe</a>
+            <a class="block px-4 py-3 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high" href="#">Outfit Planner</a>
+        </nav>
     </div>
 </header>
 
 
 <!-- 3) BODY (MAIN)  —  محتوى الصفحة (5 أقسام)-->
-<main class="w-full pt-20 bg-background">
-<div class="flex flex-col w-full">
+<main class="w-full pt-16 sm:pt-20 bg-background">
+  <div class="flex flex-col w-full">
 
 
 <!-- 3.1 قسم الـ Hero: العنوان الكبير + قائمة اختيار الدولة/المدينة-->
-<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 pt-8 pb-10">
+<section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-12 pt-6 sm:pt-8 pb-8 sm:pb-10">
 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
 
     <!-- 3.1.1 العنوان والوصف -->
     <div class="max-w-3xl space-y-4">
-        <h1 class="font-headline-display text-headline-display text-primary tracking-tight leading-[1.08]">
+        <h1 class="font-headline-display text-headline-display-mobile sm:text-headline-display text-primary tracking-tight">
             Dress for the day.<br>
             <span class="italic font-normal text-secondary font-headline-display">Not just for the forecast.</span>
         </h1>
@@ -92,10 +107,10 @@
     <!-- 3.1.2 زر اختيار المدينة + القائمة المنسدلة (تتعبى من الجافاسكربت: قسم 5) -->
     <div class="flex flex-col sm:items-end gap-2">
         <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Active Micro-Zone</span>
-        <div class="relative inline-block text-left" id="locationDropdownContainer">
+        <div class="relative block sm:inline-block text-left" id="locationDropdownContainer">
 
             <!-- الزر اللي بيعرض المدينة الحالية -->
-            <button class="group flex items-center gap-3 bg-surface-container-lowest px-4 py-2.5 rounded-full shadow-[0_4px_20px_rgba(52,49,45,0.06)] hover:shadow-[0_6px_24px_rgba(52,49,45,0.1)] transition-all border border-[#e5d8c9]/60" id="locationBtn" type="button">
+            <button class="group flex w-full sm:w-auto items-center gap-3 bg-surface-container-lowest px-4 py-2.5 rounded-full shadow-[0_4px_20px_rgba(52,49,45,0.06)] hover:shadow-[0_6px_24px_rgba(52,49,45,0.1)] transition-all border border-[#e5d8c9]/60" id="locationBtn" type="button">
                 <span class="material-symbols-outlined text-secondary text-base">public</span>
                 <div class="text-left">
                     <div class="flex items-center gap-1.5">
@@ -104,11 +119,11 @@
                     </div>
                     <span class="block font-label-sm text-label-sm text-on-surface-variant" id="activeSubLocationText">City Centre</span>
                 </div>
-                <span class="material-symbols-outlined text-on-surface-variant text-base ml-1 transition-transform" id="locationChevron">expand_more</span>
+                <span class="material-symbols-outlined text-on-surface-variant text-base ml-auto sm:ml-1 transition-transform" id="locationChevron">expand_more</span>
             </button>
 
             <!-- القائمة المنسدلة (دول ← مدن) -->
-            <div class="hidden absolute right-0 mt-3 w-[400px] max-w-[92vw] bg-surface-container-lowest rounded-2xl shadow-[0_16px_40px_rgba(52,49,45,0.14)] border border-[#e5d8c9] z-50 overflow-hidden flex flex-col" id="locationMenu">
+            <div class="hidden absolute left-0 right-0 sm:left-auto sm:right-0 mt-3 w-full sm:w-[400px] sm:max-w-[92vw] bg-surface-container-lowest rounded-2xl shadow-[0_16px_40px_rgba(52,49,45,0.14)] border border-[#e5d8c9] z-50 overflow-hidden flex flex-col" id="locationMenu">
 
                 <!-- رأس القائمة: عنوان + زر إغلاق + خانة بحث -->
                 <div class="p-4 bg-surface-container/60 border-b border-[#e5d8c9]">
@@ -128,7 +143,7 @@
                 </div>
 
                 <!-- قائمة الدول والمدن (بتتعبى من الجافاسكربت) -->
-                <div class="max-h-[400px] overflow-y-auto p-2 space-y-1" id="cityScroll"></div>
+                <div class="max-h-[50vh] sm:max-h-[400px] overflow-y-auto p-2 space-y-1" id="cityScroll"></div>
 
                 <!-- أسفل القائمة -->
                 <div class="px-4 py-2.5 bg-surface-container/40 border-t border-[#e5d8c9] flex items-center justify-between text-[11px] text-on-surface-variant">
@@ -146,18 +161,18 @@
 
 
 <!-- 3.2 بانر الطقس: الحرارة + 6 بطاقات (رياح، مطر، UV، رطوبة، ...) كل القيم بتتغير من الجافاسكربت حسب المدينة (الـ id تبعها) -->
-<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 mb-12">
-<div id="weatherBanner" class="bg-surface-container rounded-2xl p-6 lg:p-8 shadow-[0_6px_28px_rgba(52,49,45,0.04)] relative overflow-hidden">
+<section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-12 mb-8 sm:mb-12">
+<div id="weatherBanner" class="bg-surface-container rounded-2xl p-4 sm:p-6 lg:p-8 shadow-[0_6px_28px_rgba(52,49,45,0.04)] relative overflow-hidden">
     <div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-secondary-container/40 blur-3xl pointer-events-none"></div>
 
     <div class="relative z-10 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-8">
 
         <!-- 3.2.1 يسار البانر: درجة الحرارة + حالة الجو -->
-        <div class="flex items-center gap-6 flex-shrink-0">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 xl:flex-shrink-0">
             <div class="flex flex-col">
                 <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Ambient Thermal</span>
                 <div class="flex items-baseline gap-2">
-                    <span class="font-headline-display text-[64px] leading-none text-primary" id="ambientTemp">19°</span>
+                    <span class="font-headline-display text-[52px] sm:text-[64px] leading-none text-primary" id="ambientTemp">19°</span>
                     <span class="font-headline-md text-headline-md text-secondary">C</span>
                 </div>
                 <span class="font-label-sm text-label-sm text-on-secondary-container mt-1 font-semibold flex items-center gap-1">
@@ -178,7 +193,7 @@
         </div>
 
         <!-- 3.2.2 يمين البانر: 6 بطاقات صغيرة -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 flex-grow">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3 flex-grow">
 
             <!-- الرياح -->
             <div class="bg-surface-container-lowest/80 backdrop-blur-md p-3.5 rounded-xl flex flex-col justify-between">
@@ -233,18 +248,18 @@
 
 
 <!-- 3.3 اللوك المقترح لليوم: الصورة (يسار) + نص "What We Wear" (يمين) -->
-<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 mb-20">
+<section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-12 mb-12 sm:mb-20">
 
     <!-- 3.3.1 العنوان + أزرار (Regenerate / Save / Log as Worn) -->
-    <div class="flex flex-col lg:flex-row items-center justify-between mb-8 pb-4 border-b border-surface-container-high gap-4">
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between mb-8 pb-4 border-b border-surface-container-high gap-4">
         <div class="space-y-1">
             <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-secondary"></span>
                 <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Ensemble Intelligence</span>
             </div>
-            <h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Today’s Calibrated Look</h2>
+            <h2 class="font-headline-lg text-headline-lg-mobile sm:text-headline-lg sm:text-headline-lg   ←   font-headline-lg text-headline-lg-mobile sm:text-headline-lg sm:text-headline-lg-mobile sm:text-headline-lg text-primary tracking-tight">Today’s Calibrated Look</h2>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
             <button class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-colors shadow-sm" id="regenerateBtn" type="button">
                 <span class="material-symbols-outlined text-secondary text-base" id="regenIcon">spark</span>
                 <span>Regenerate Look</span>
@@ -252,7 +267,7 @@
             <button aria-label="Save to curated wardrobe looks" class="w-10 h-10 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-primary transition-colors shadow-sm" id="favoriteBtn" type="button">
                 <span class="material-symbols-outlined text-base" id="favIcon">bookmark_border</span>
             </button>
-            <button class="flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md transition-all shadow-md" onclick="logWornToday()" type="button">
+            <button class="flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md transition-all shadow-md" onclick="logWornToday()" type="button">
                 <span class="material-symbols-outlined text-base">check_circle</span>
                 <span id="wearStatusText">Log as Worn Today</span>
             </button>
@@ -269,8 +284,8 @@
                     <!-- نقطة تفاعلية 1: البليزر (مرّر الماوس عليها) -->
                     <div class="absolute top-[28%] left-[45%]">
                         <div class="relative group/pin">
-                            <button class="w-7 h-7 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary flex items-center justify-center shadow-md hover:scale-110 transition-transform"><span class="w-2 h-2 rounded-full bg-secondary"></span></button>
-                            <div class="hidden group-hover/pin:flex absolute left-8 top-0 bg-primary text-on-primary px-3 py-1.5 rounded-lg shadow-xl font-label-sm text-label-sm whitespace-nowrap z-20 flex-col">
+                            <button type="button" class="pin-btn w-7 h-7 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary flex items-center justify-center shadow-md hover:scale-110 transition-transform" aria-label="Show outfit item details"><span class="w-2 h-2 rounded-full bg-secondary"></span></button>
+                            <div class="pin-tip hidden group-hover/pin:flex absolute right-8 sm:right-auto sm:left-8 top-0 w-36 sm:w-auto whitespace-normal sm:whitespace-nowrap bg-primary text-on-primary px-3 py-1.5 rounded-lg shadow-xl font-label-sm text-label-sm z-20 flex-col">
                                 <span class="font-medium">Unstructured Light Wool Blazer</span>
                                 <span class="text-inverse-primary text-[10px]">Loro Piana 240g/m² Tropical Weave</span>
                             </div>
@@ -280,8 +295,8 @@
                     <!-- نقطة تفاعلية 2: البنطلون -->
                     <div class="absolute top-[62%] left-[40%]">
                         <div class="relative group/pin">
-                            <button class="w-7 h-7 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary flex items-center justify-center shadow-md hover:scale-110 transition-transform"><span class="w-2 h-2 rounded-full bg-secondary"></span></button>
-                            <div class="hidden group-hover/pin:flex absolute left-8 top-0 bg-primary text-on-primary px-3 py-1.5 rounded-lg shadow-xl font-label-sm text-label-sm whitespace-nowrap z-20 flex-col">
+                            <button type="button" class="pin-btn w-7 h-7 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary flex items-center justify-center shadow-md hover:scale-110 transition-transform" aria-label="Show outfit item details"><span class="w-2 h-2 rounded-full bg-secondary"></span></button>
+                            <div class="pin-tip hidden group-hover/pin:flex absolute right-8 sm:right-auto sm:left-8 top-0 w-36 sm:w-auto whitespace-normal sm:whitespace-nowrap bg-primary text-on-primary px-3 py-1.5 rounded-lg shadow-xl font-label-sm text-label-sm z-20 flex-col">
                                 <span class="font-medium">Single-Pleat Sand Chino Trousers</span>
                                 <span class="text-inverse-primary text-[10px]">100% Organic Giza Long-Staple Cotton</span>
                             </div>
@@ -289,13 +304,13 @@
                     </div>
 
                     <!-- اسم اللوك (أسفل يسار الصورة) -->
-                    <div class="absolute bottom-5 left-5 bg-surface-container-lowest/90 backdrop-blur-md px-4 py-2 rounded-xl shadow-sm">
+                    <div class="absolute bottom-3 left-3 sm:bottom-5 sm:left-5 bg-surface-container-lowest/90 backdrop-blur-md px-4 py-2 rounded-xl shadow-sm">
                         <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest block">Curated Formula</span>
                         <span class="font-headline-sm text-headline-sm text-primary">The Parisian Spring Transition</span>
                     </div>
 
                     <!-- شارة نسبة التطابق (أعلى يمين الصورة) -->
-                    <div class="absolute top-5 right-5 bg-surface-container-lowest/90 backdrop-blur-md px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
+                    <div class="absolute top-3 right-3 sm:top-5 sm:right-5 bg-surface-container-lowest/90 backdrop-blur-md px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
                         <span class="material-symbols-outlined text-secondary text-sm">verified</span>
                         <span class="font-label-sm text-label-sm text-primary">Thermal Match 98%</span>
                     </div>
@@ -303,7 +318,7 @@
             </div>
 
             <!-- لوحة الألوان تحت الصورة -->
-            <div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-surface-container-lowest rounded-xl shadow-sm">
                 <div class="flex items-center gap-3">
                     <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Harmonized Palette</span>
                     <div class="flex items-center -space-x-1.5">
@@ -320,7 +335,7 @@
 
         <!-- 3.3.3 يمين: بطاقة التعريف بالموقع (What We Wear) -->
         <div class="lg:col-span-5 flex flex-col gap-6">
-        <div class="bg-secondary-container/30 rounded-2xl p-6 relative overflow-hidden">
+        <div class="bg-secondary-container/30 rounded-2xl p-5 sm:p-6 relative overflow-hidden">
         <div class="space-y-6">
 
             <!-- عنوان البطاقة -->
@@ -333,7 +348,7 @@
             <!-- فقرة تعريفية -->
             <div class="text-sm leading-relaxed text-[#514b43] space-y-3 font-sans">
                 <p>Getting dressed shouldn't be complicated. What We Wear is your personal AI-powered fashion stylist that helps you make the most of the clothes you already own.</p>
-                <p>Simply add your wardrobe items by uploading photos or selecting clothing categories. Our AI stylist, Éléonore, analyzes your clothing collection, understands your personal style, and combines your pieces into complete outfits based on the current weather, temperature, and your daily plans.</p>
+                <p>Simply add your wardrobe items by uploading photos or selecting clothing categories. Our AI stylist, your AI stylist, analyzes your clothing collection, understands your personal style, and combines your pieces into complete outfits based on the current weather, temperature, and your daily plans.</p>
             </div>
 
             <!-- كيف يعمل (4 خطوات) -->
@@ -342,7 +357,7 @@
                 <div class="space-y-3">
                     <div class="bg-white/70 p-3.5 rounded-xl border border-[#e5d8c9]/60"><span class="text-xs font-serif font-bold text-[#34312d]">01 — Build Your Digital Wardrobe</span><p class="text-xs text-[#6d655a] mt-1 leading-relaxed">Upload pictures of the clothes, shoes, and accessories you already own. Create your own digital closet and keep everything organized in one place.</p></div>
                     <div class="bg-white/70 p-3.5 rounded-xl border border-[#e5d8c9]/60"><span class="text-xs font-serif font-bold text-[#34312d]">02 — Tell Us About Your Day</span><p class="text-xs text-[#6d655a] mt-1 leading-relaxed">Let us know where you're going, what you're doing, or how you want to feel. You can also simply ask for an outfit recommendation.</p></div>
-                    <div class="bg-white/70 p-3.5 rounded-xl border border-[#e5d8c9]/60"><span class="text-xs font-serif font-bold text-[#34312d]">03 — Get Your Perfect Outfit</span><p class="text-xs text-[#6d655a] mt-1 leading-relaxed">Éléonore considers the weather conditions, temperature, wind, humidity, and your personal preferences to create outfits using items from your own wardrobe.</p></div>
+                    <div class="bg-white/70 p-3.5 rounded-xl border border-[#e5d8c9]/60"><span class="text-xs font-serif font-bold text-[#34312d]">03 — Get Your Perfect Outfit</span><p class="text-xs text-[#6d655a] mt-1 leading-relaxed">your AI stylist considers the weather conditions, temperature, wind, humidity, and your personal preferences to create outfits using items from your own wardrobe.</p></div>
                     <div class="bg-white/70 p-3.5 rounded-xl border border-[#e5d8c9]/60"><span class="text-xs font-serif font-bold text-[#34312d]">04 — Discover New Combinations</span><p class="text-xs text-[#6d655a] mt-1 leading-relaxed">Explore different looks, mix and match your clothes, and rediscover pieces you may have forgotten.</p></div>
                 </div>
             </div>
@@ -355,16 +370,16 @@
                     <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#8c9b8a] mt-1.5 shrink-0"></span><span><strong class="text-[#34312d]">Your Own Wardrobe:</strong> Recommendations based on clothes you actually own.</span></li>
                     <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#8c9b8a] mt-1.5 shrink-0"></span><span><strong class="text-[#34312d]">Personalized Style:</strong> Suggestions that reflect your preferences, comfort, and lifestyle.</span></li>
                     <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#8c9b8a] mt-1.5 shrink-0"></span><span><strong class="text-[#34312d]">Occasion-Based Looks:</strong> From university and work to casual outings and special events.</span></li>
-                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#8c9b8a] mt-1.5 shrink-0"></span><span><strong class="text-[#34312d]">AI Fashion Assistant:</strong> Chat with Éléonore and get personalized styling advice.</span></li>
+                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#8c9b8a] mt-1.5 shrink-0"></span><span><strong class="text-[#34312d]">AI Fashion Assistant:</strong> Chat with your AI stylist and get personalized styling advice.</span></li>
                 </ul>
             </div>
 
             <!-- الخاتمة والاقتباس -->
             <div class="border-t border-[#e5d8c9] pt-4 text-center">
                 <h4 class="text-sm font-serif font-bold text-[#34312d]">Dress Smarter. Feel Better. Wear What You Own.</h4>
-                <p class="text-xs text-[#6d655a] mt-1">Your wardrobe has more possibilities than you think. Let Éléonore help you discover them.</p>
+                <p class="text-xs text-[#6d655a] mt-1">Your wardrobe has more possibilities than you think. Let your AI stylist help you discover them.</p>
                 <div class="mt-3 p-3 bg-[#fff2e2]/70 rounded-xl border border-[#e5d8c9]/50 text-xs text-[#514b43] italic">
-                    "Style begins with what you own. Upload your wardrobe. Tell us about your day. Let Éléonore create the perfect outfit for you and the weather."
+                    "Style begins with what you own. Upload your wardrobe. Tell us about your day. Let your AI stylist create the perfect outfit for you and the weather."
                 </div>
             </div>
         </div>
@@ -378,13 +393,13 @@
      3.4 مخطط الأيام الثلاثة القادمة (3 بطاقات)
          لتعديل بطاقة: غيّر الصورة (img src) / الحرارة / العنوان / الوصف
      ------------------------------------------------------------ -->
-<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 mb-20">
+<section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-12 mb-12 sm:mb-20">
 
     <!-- عنوان القسم -->
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-surface-container-high gap-4">
         <div>
             <div class="flex items-center gap-2 mb-1"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">3-Day Horizon Planner</span></div>
-            <h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Anticipatory Outfit Trajectory</h2>
+            <h2 class="font-headline-lg text-headline-lg-mobile sm:text-headline-lg sm:text-headline-lg   ←   font-headline-lg text-headline-lg-mobile sm:text-headline-lg sm:text-headline-lg-mobile sm:text-headline-lg text-primary tracking-tight">Anticipatory Outfit Trajectory</h2>
         </div>
         <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">Predictive styling calibrated ahead of upcoming meteorological shifts. Outfits dynamically adapt as forecasts refine.</p>
     </div>
@@ -400,7 +415,7 @@
             </div>
             <div class="p-6 flex flex-col flex-grow justify-between gap-4">
                 <div>
-                    <div class="flex items-center justify-between mb-1.5"><span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Tomorrow · Wednesday</span><span class="font-label-sm text-label-sm text-on-surface-variant">Low: 14°C / High: 22°C</span></div>
+                    <div class="flex flex-wrap items-center justify-between gap-x-3 mb-1.5"><span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Tomorrow · Wednesday</span><span class="font-label-sm text-label-sm text-on-surface-variant">Low: 14°C / High: 22°C</span></div>
                     <h4 class="font-headline-sm text-headline-sm text-primary mb-2">Linen Tailoring &amp; Woven Mules</h4>
                     <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Maximum solar exposure calls for open-weave European flax linen with elevated thermal release. Shield eyes with polarized UV optics.</p>
                 </div>
@@ -420,7 +435,7 @@
             </div>
             <div class="p-6 flex flex-col flex-grow justify-between gap-4">
                 <div>
-                    <div class="flex items-center justify-between mb-1.5"><span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Thursday · Rain Advisory</span><span class="font-label-sm text-label-sm text-on-surface-variant">Low: 12°C / High: 16°C</span></div>
+                    <div class="flex flex-wrap items-center justify-between gap-x-3 mb-1.5"><span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Thursday · Rain Advisory</span><span class="font-label-sm text-label-sm text-on-surface-variant">Low: 12°C / High: 16°C</span></div>
                     <h4 class="font-headline-sm text-headline-sm text-primary mb-2">Technical Gabardine &amp; Cashmere</h4>
                     <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Membrane-backed cotton gabardine repels sudden precipitation while the inner ultra-fine cashmere regulates core body temperature against damp chill.</p>
                 </div>
@@ -440,7 +455,7 @@
             </div>
             <div class="p-6 flex flex-col flex-grow justify-between gap-4">
                 <div>
-                    <div class="flex items-center justify-between mb-1.5"><span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Friday · Approaching Weekend</span><span class="font-label-sm text-label-sm text-on-surface-variant">Low: 13°C / High: 20°C</span></div>
+                    <div class="flex flex-wrap items-center justify-between gap-x-3 mb-1.5"><span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Friday · Approaching Weekend</span><span class="font-label-sm text-label-sm text-on-surface-variant">Low: 13°C / High: 20°C</span></div>
                     <h4 class="font-headline-sm text-headline-sm text-primary mb-2">Architectural Twill &amp; Selvedge</h4>
                     <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Sturdy garment-dyed twill offers effortless tactile structure for after-work outdoor gatherings along the Seine.</p>
                 </div>
@@ -457,15 +472,15 @@
 <!-- ------------------------------------------------------------
      3.5 قسم الدعوة للإجراء (CTA): زرّين (Consult AI Stylist / Catalog New Piece)
      ------------------------------------------------------------ -->
-<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 mb-20">
-<div class="bg-primary text-on-primary rounded-3xl p-8 lg:p-14 relative overflow-hidden shadow-2xl">
+<section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-12 mb-12 sm:mb-20">
+<div class="bg-primary text-on-primary rounded-3xl p-6 sm:p-8 lg:p-14 relative overflow-hidden shadow-2xl">
     <div class="absolute -left-20 -bottom-20 w-96 h-96 rounded-full bg-secondary/20 blur-3xl pointer-events-none"></div>
     <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
         <!-- النص (يسار) -->
         <div class="lg:col-span-7 space-y-4">
             <div class="flex items-center gap-2 text-secondary-fixed"><span class="material-symbols-outlined text-base">auto_awesome</span><span class="font-label-sm text-label-sm uppercase tracking-widest font-semibold">Personalized Intelligent Curation</span></div>
-            <h2 class="font-headline-lg text-headline-lg text-on-primary tracking-tight">Tailor recommendations to your closet’s exact materiality.</h2>
+            <h2 class="font-headline-lg text-headline-lg-mobile sm:text-headline-lg sm:text-headline-lg   ←   font-headline-lg text-headline-lg-mobile sm:text-headline-lg sm:text-headline-lg-mobile sm:text-headline-lg text-on-primary tracking-tight">Tailor recommendations to your closet’s exact materiality.</h2>
             <p class="font-body-lg text-body-lg text-inverse-primary max-w-xl">Upload new wardrobe additions or consult your private AI stylist for upcoming destination trips, climate anomalies, and dress-code demands.</p>
         </div>
 
@@ -733,6 +748,39 @@ regenBtn.addEventListener("click",()=>{regenIcon.classList.add("animate-spin");r
    ------------------------------------------------------------ */
 applyCity("jordan",0);
 </script>
+<script>
+(function () {
+    var btn = document.getElementById('menuBtn');
+    var panel = document.getElementById('mobileMenu');
+    var icon = document.getElementById('menuIcon');
+    if (!btn || !panel) return;
 
+    // فتح/إغلاق القائمة
+    function setOpen(open) {
+        panel.classList.toggle('hidden', !open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        icon.textContent = open ? 'close' : 'menu';
+    }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(panel.classList.contains('hidden')); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });   // إغلاق عند الضغط على رابط
+    document.addEventListener('click', function (e) { if (!panel.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 768) setOpen(false); });
+
+    // نقاط الصورة التفاعلية: بالموبايل (لمس) بتفتح/تسكر التفاصيل بالضغط
+    var tips = document.querySelectorAll('.pin-tip');
+    function hideTips() { tips.forEach(function (t) { t.classList.add('hidden'); t.classList.remove('flex'); }); }
+    document.querySelectorAll('.pin-btn').forEach(function (b) {
+        b.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var tip = b.nextElementSibling;
+            var show = tip.classList.contains('hidden');
+            hideTips();
+            if (show) { tip.classList.remove('hidden'); tip.classList.add('flex'); }
+        });
+    });
+    document.addEventListener('click', hideTips);
+})();
+</script>
 </body>
 </html>
