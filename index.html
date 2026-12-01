@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>What We Wear</title>
+
+<!-- الخطوط والأيقونات -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+<!-- CSS خاص (إخفاء السكرول + أنيميشن .fade اللي بيشتغل لما تتغير المدينة) -->
+<style>
+@layer base {
+    html, body { margin: 0; padding: 0; }
+    body { overscroll-behavior: none; }
+    main>:first-child { margin-top: 0 !important; }
+    main>:last-child { margin-bottom: 0 !important; }
+}
+::-webkit-scrollbar { display: none; }
+.fade { animation: fd .35s ease; }
+@keyframes fd { from { opacity: .3; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+</style>
+
+<!-- مكتبة Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- إعدادات Tailwind: الألوان، الخطوط، أحجام النصوص (عدّل الألوان من هون) -->
+<script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-tertiary-fixed-variant":"#4c463c","error":"#ba1a1a","tertiary-fixed-dim":"#cec5b8","primary":"#1f1c19","primary-fixed":"#e8e1db","inverse-primary":"#ccc5c0","surface-container-low":"#fff2e2","tertiary-container":"#363128","background":"#fff8f3","error-container":"#ffdad6","surface-variant":"#eee1d1","on-error":"#ffffff","on-secondary-fixed":"#121e13","tertiary-fixed":"#ebe1d4","surface-bright":"#fff8f3","surface-container":"#f9ecdc","on-tertiary":"#ffffff","surface-tint":"#625e59","on-secondary":"#ffffff","secondary-fixed":"#d7e7d4","surface-container-high":"#f3e6d6","on-tertiary-container":"#a0998d","outline":"#7c766e","on-surface-variant":"#4b463f","primary-fixed-dim":"#ccc5c0","surface-container-highest":"#eee1d1","secondary":"#546253","inverse-surface":"#362f25","primary-container":"#34312d","tertiary":"#201c14","on-primary-fixed":"#1e1b18","outline-variant":"#cdc5bc","on-primary-container":"#9e9993","on-background":"#211b11","on-primary-fixed-variant":"#4a4642","surface-container-lowest":"#ffffff","secondary-container":"#d7e7d4","on-error-container":"#93000a","on-primary":"#ffffff","on-secondary-fixed-variant":"#3d4a3c","on-tertiary-fixed":"#1f1b13","on-surface":"#211b11","on-secondary-container":"#5a6859","surface-dim":"#e5d8c9","inverse-on-surface":"#fcefdf","surface":"#fff8f3","secondary-fixed-dim":"#bbcbb8"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-md":"1rem","gutter":"1.5rem","space-xs":"0.25rem","space-lg":"1.5rem","space-sm":"0.5rem","margin":"3rem","space-xl":"2.5rem","margin-mobile":"1.25rem","gutter-mobile":"1rem"},"fontFamily":{"headline-md":["Playfair Display"],"body-md":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-lg":["Playfair Display"],"label-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-display-mobile":["Playfair Display"],"label-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Playfair Display"],"headline-display":["Playfair Display"],"headline-sm":["Playfair Display"]},"fontSize":{"headline-md":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-md":["15px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"20px","letterSpacing":"0.005em","fontWeight":"400"}],"headline-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.015em","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.06em","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","letterSpacing":"-0.005em","fontWeight":"400"}],"headline-display-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"400"}],"headline-display":["56px",{"lineHeight":"64px","letterSpacing":"-0.02em","fontWeight":"400"}],"headline-sm":["22px",{"lineHeight":"28px","letterSpacing":"0em","fontWeight":"600"}]}}}}</script>
+</head>
+
+
+<body class="bg-background font-body-md text-on-surface antialiased">
+
+<!-- 2) HEADER  —  الشريط العلوي (لوغو + ناف بار + إشعارات + بروفايل)-->
+<header class="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6">
+
+        <!-- 2.1 اللوغو + اسم الموقع -->
+        <div class="flex items-center gap-3 flex-shrink-0">
+            <img alt="What We Wear Editorial Wordmark Logo" class="h-8 w-auto object-contain" src="./image/logo.png">
+            <a class="flex flex-col text-left" data-path="home" href="#">
+                <span class="font-headline-sm text-headline-sm text-primary tracking-tight">What We Wear</span>
+            </a>
+        </div>
+
+        <!-- 2.2 الناف بار — الصفحة الحالية: Home (الخلفية الغامقة) -->
+        <nav class="hidden md:flex items-center gap-2">
+            <a aria-current="page" class="bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-full px-4 py-2 transition-all" data-path="home" href="./index.html">Home</a>
+            <a class="px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="stylist" href="./Ai.html">AI Stylist</a>
+            <a class="px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="wardrobe" href="#">My Wardrobe</a>
+            <a class="px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" data-path="planner" href="#">Outfit Planner</a>
+        </nav>
+
+        <!-- 2.3 يمين الهيدر: إشعارات + صورة البروفايل -->
+        <div class="flex items-center gap-4 flex-shrink-0">
+            <button aria-label="Notifications" class="relative p-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button">
+                <span class="material-symbols-outlined text-base">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary"></span>
+            </button>
+            <a class="relative flex items-center p-0.5 rounded-full ring-1 ring-outline-variant hover:ring-primary transition-all" data-path="profile" href="#">
+                <img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="./image/logo.png">
+            </a>
+        </div>
+    </div>
+</header>
+
+
+<!-- 3) BODY (MAIN)  —  محتوى الصفحة (5 أقسام)-->
+<main class="w-full pt-20 bg-background">
+<div class="flex flex-col w-full">
+
+
+<!-- 3.1 قسم الـ Hero: العنوان الكبير + قائمة اختيار الدولة/المدينة-->
+<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 pt-8 pb-10">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+
+    <!-- 3.1.1 العنوان والوصف -->
+    <div class="max-w-3xl space-y-4">
+        <h1 class="font-headline-display text-headline-display text-primary tracking-tight leading-[1.08]">
+            Dress for the day.<br>
+            <span class="italic font-normal text-secondary font-headline-display">Not just for the forecast.</span>
+        </h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+            Real-time sartorial intelligence synchronized to street-canyon wind vectors, solar exposure gradients, and the tactile materials in your curated capsule.
+        </p>
+    </div>
+
+    <!-- 3.1.2 زر اختيار المدينة + القائمة المنسدلة (تتعبى من الجافاسكربت: قسم 5) -->
+    <div class="flex flex-col sm:items-end gap-2">
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Active Micro-Zone</span>
+        <div class="relative inline-block text-left" id="locationDropdownContainer">
+
+            <!-- الزر اللي بيعرض المدينة الحالية -->
+            <button class="group flex items-center gap-3 bg-surface-container-lowest px-4 py-2.5 rounded-full shadow-[0_4px_20px_rgba(52,49,45,0.06)] hover:shadow-[0_6px_24px_rgba(52,49,45,0.1)] transition-all border border-[#e5d8c9]/60" id="locationBtn" type="button">
+                <span class="material-symbols-outlined text-secondary text-base">public</span>
+                <div class="text-left">
+                    <div class="flex items-center gap-1.5">
+                        <span class="block font-label-lg text-label-lg text-primary group-hover:text-secondary transition-colors" id="activeLocationText">Amman, Jordan</span>
+                        <span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-semibold tracking-wider uppercase" id="activeRegionBadge">MENA</span>
+                    </div>
+                    <span class="block font-label-sm text-label-sm text-on-surface-variant" id="activeSubLocationText">City Centre</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant text-base ml-1 transition-transform" id="locationChevron">expand_more</span>
+            </button>
+
+            <!-- القائمة المنسدلة (دول ← مدن) -->
+            <div class="hidden absolute right-0 mt-3 w-[400px] max-w-[92vw] bg-surface-container-lowest rounded-2xl shadow-[0_16px_40px_rgba(52,49,45,0.14)] border border-[#e5d8c9] z-50 overflow-hidden flex flex-col" id="locationMenu">
+
+                <!-- رأس القائمة: عنوان + زر إغلاق + خانة بحث -->
+                <div class="p-4 bg-surface-container/60 border-b border-[#e5d8c9]">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#a69b8d]">Atmospheric Micro-Zone</span>
+                            <h3 class="font-serif text-base font-bold text-primary">Select Country &amp; City</h3>
+                        </div>
+                        <button type="button" id="locationClose" class="w-7 h-7 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+                            <span class="material-symbols-outlined text-base">close</span>
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-sm">search</span>
+                        <input type="text" id="locationSearchInput" placeholder="Search country or city..." class="w-full pl-9 pr-4 py-2 bg-surface-container-lowest rounded-xl text-xs font-sans text-primary placeholder-[#a69b8d] border border-[#e5d8c9] focus:outline-none focus:ring-1 focus:ring-secondary">
+                    </div>
+                </div>
+
+                <!-- قائمة الدول والمدن (بتتعبى من الجافاسكربت) -->
+                <div class="max-h-[400px] overflow-y-auto p-2 space-y-1" id="cityScroll"></div>
+
+                <!-- أسفل القائمة -->
+                <div class="px-4 py-2.5 bg-surface-container/40 border-t border-[#e5d8c9] flex items-center justify-between text-[11px] text-on-surface-variant">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                        <span>Hyper-local Street-Canyon Telemetry Active</span>
+                    </div>
+                    <span class="font-serif italic text-primary">Real-Time Synchronized</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+
+<!-- 3.2 بانر الطقس: الحرارة + 6 بطاقات (رياح، مطر، UV، رطوبة، ...) كل القيم بتتغير من الجافاسكربت حسب المدينة (الـ id تبعها) -->
+<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 mb-12">
+<div id="weatherBanner" class="bg-surface-container rounded-2xl p-6 lg:p-8 shadow-[0_6px_28px_rgba(52,49,45,0.04)] relative overflow-hidden">
+    <div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-secondary-container/40 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-8">
+
+        <!-- 3.2.1 يسار البانر: درجة الحرارة + حالة الجو -->
+        <div class="flex items-center gap-6 flex-shrink-0">
+            <div class="flex flex-col">
+                <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Ambient Thermal</span>
+                <div class="flex items-baseline gap-2">
+                    <span class="font-headline-display text-[64px] leading-none text-primary" id="ambientTemp">19°</span>
+                    <span class="font-headline-md text-headline-md text-secondary">C</span>
+                </div>
+                <span class="font-label-sm text-label-sm text-on-secondary-container mt-1 font-semibold flex items-center gap-1">
+                    <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                    Feels like <span id="feelsLike">18</span>°C
+                </span>
+            </div>
+            <div class="h-16 w-[1px] bg-outline-variant/60 hidden sm:block"></div>
+            <div class="flex flex-col justify-center">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary text-2xl" id="bannerIcon">partly_cloudy_day</span>
+                    <span class="font-headline-sm text-headline-sm text-primary" id="bannerCond">Partly Cloudy</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 max-w-sm" id="bannerDesc">
+                    Crisp northerly breeze along north-south avenues. Afternoon warmth peaks between 14:00 &amp; 16:30.
+                </p>
+            </div>
+        </div>
+
+        <!-- 3.2.2 يمين البانر: 6 بطاقات صغيرة -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 flex-grow">
+
+            <!-- الرياح -->
+            <div class="bg-surface-container-lowest/80 backdrop-blur-md p-3.5 rounded-xl flex flex-col justify-between">
+                <div class="flex items-center justify-between text-on-surface-variant"><span class="font-label-sm text-label-sm uppercase">Wind</span><span class="material-symbols-outlined text-sm">air</span></div>
+                <div class="mt-2"><span class="font-label-lg text-label-lg text-primary block" id="windMetric">14 km/h</span><span class="font-label-sm text-label-sm text-on-surface-variant" id="windDir">NNW Vector</span></div>
+            </div>
+
+            <!-- احتمال المطر -->
+            <div class="bg-surface-container-lowest/80 backdrop-blur-md p-3.5 rounded-xl flex flex-col justify-between">
+                <div class="flex items-center justify-between text-on-surface-variant"><span class="font-label-sm text-label-sm uppercase">Precip</span><span class="material-symbols-outlined text-sm">water_drop</span></div>
+                <div class="mt-2"><span class="font-label-lg text-label-lg text-primary block" id="precipVal">12%</span><span class="font-label-sm text-label-sm text-secondary" id="precipLbl">Dry Probability</span></div>
+            </div>
+
+            <!-- الأشعة فوق البنفسجية -->
+            <div class="bg-surface-container-lowest/80 backdrop-blur-md p-3.5 rounded-xl flex flex-col justify-between">
+                <div class="flex items-center justify-between text-on-surface-variant"><span class="font-label-sm text-label-sm uppercase">Solar / UV</span><span class="material-symbols-outlined text-sm">wb_sunny</span></div>
+                <div class="mt-2"><span class="font-label-lg text-label-lg text-primary block" id="uvVal">Index 4</span><span class="font-label-sm text-label-sm text-on-surface-variant" id="uvLbl">Moderate Filter</span></div>
+            </div>
+
+            <!-- الرطوبة -->
+            <div class="bg-surface-container-lowest/80 backdrop-blur-md p-3.5 rounded-xl flex flex-col justify-between">
+                <div class="flex items-center justify-between text-on-surface-variant"><span class="font-label-sm text-label-sm uppercase">Humidity</span><span class="material-symbols-outlined text-sm">humidity_mid</span></div>
+                <div class="mt-2"><span class="font-label-lg text-label-lg text-primary block" id="humVal">58%</span><span class="font-label-sm text-label-sm text-on-surface-variant" id="humLbl">Optimal Comfort</span></div>
+            </div>
+
+            <!-- المدى الحراري (أدنى → أعلى) -->
+            <div class="bg-surface-container-lowest/80 backdrop-blur-md p-3.5 rounded-xl flex flex-col justify-between">
+                <div class="flex items-center justify-between text-on-surface-variant"><span class="font-label-sm text-label-sm uppercase">Thermal Arc</span><span class="material-symbols-outlined text-sm">thermostat</span></div>
+                <div class="mt-2"><span class="font-label-lg text-label-lg text-primary block" id="arcVal">15° → 21°</span><span class="font-label-sm text-label-sm text-secondary" id="swingVal">+6° Swing</span></div>
+            </div>
+
+            <!-- مستوى الراحة / الطبقات -->
+            <div class="bg-surface-container-lowest/80 backdrop-blur-md p-3.5 rounded-xl flex flex-col justify-between bg-gradient-to-br from-surface-container-lowest to-secondary-container/30">
+                <div class="flex items-center justify-between text-secondary"><span class="font-label-sm text-label-sm uppercase font-semibold">Comfort</span><span class="material-symbols-outlined text-sm">shield</span></div>
+                <div class="mt-2"><span class="font-label-lg text-label-lg text-primary block" id="comfortVal">Layered</span><span class="font-label-sm text-label-sm text-secondary font-medium" id="comfortLbl">Breeze-Shielded</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3.2.3 أسفل البانر: التوصية + رقم العقدة -->
+    <div class="mt-6 pt-4 border-t border-outline-variant/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-on-surface-variant">
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-base">info</span>
+            <span class="font-body-sm text-body-sm"><strong class="text-primary font-medium">Sartorial Directive:</strong> <span id="directive">Layering advised for dynamic transit between shaded narrow streets (15°C) and exposed plaza sunshine (21°C). Breathable natural fibers recommended.</span></span>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant flex-shrink-0">
+            <span id="nodeId">FortyGuard Atmospheric Grid: Node #7501-A</span>
+        </div>
+    </div>
+</div>
+</section>
+
+
+<!-- 3.3 اللوك المقترح لليوم: الصورة (يسار) + نص "What We Wear" (يمين) -->
+<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 mb-20">
+
+    <!-- 3.3.1 العنوان + أزرار (Regenerate / Save / Log as Worn) -->
+    <div class="flex flex-col lg:flex-row items-center justify-between mb-8 pb-4 border-b border-surface-container-high gap-4">
+        <div class="space-y-1">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Ensemble Intelligence</span>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Today’s Calibrated Look</h2>
+        </div>
+        <div class="flex items-center gap-3">
+            <button class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-colors shadow-sm" id="regenerateBtn" type="button">
+                <span class="material-symbols-outlined text-secondary text-base" id="regenIcon">spark</span>
+                <span>Regenerate Look</span>
+            </button>
+            <button aria-label="Save to curated wardrobe looks" class="w-10 h-10 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-primary transition-colors shadow-sm" id="favoriteBtn" type="button">
+                <span class="material-symbols-outlined text-base" id="favIcon">bookmark_border</span>
+            </button>
+            <button class="flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md transition-all shadow-md" onclick="logWornToday()" type="button">
+                <span class="material-symbols-outlined text-base">check_circle</span>
+                <span id="wearStatusText">Log as Worn Today</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- 3.3.2 يسار: صورة اللوك + نقاط تفاعلية + لوحة الألوان -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+            <div class="relative w-full rounded-2xl overflow-hidden bg-surface-container shadow-[0_8px_32px_rgba(52,49,45,0.06)] group">
+                <div class="aspect-[4/5] w-full relative">
+                    <img class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.01]" alt="Editorial outfit" src="./image/oo.jpg">
+                    <!-- نقطة تفاعلية 1: البليزر (مرّر الماوس عليها) -->
+                    <div class="absolute top-[28%] left-[45%]">
+                        <div class="relative group/pin">
+                            <button class="w-7 h-7 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary flex items-center justify-center shadow-md hover:scale-110 transition-transform"><span class="w-2 h-2 rounded-full bg-secondary"></span></button>
+                            <div class="hidden group-hover/pin:flex absolute left-8 top-0 bg-primary text-on-primary px-3 py-1.5 rounded-lg shadow-xl font-label-sm text-label-sm whitespace-nowrap z-20 flex-col">
+                                <span class="font-medium">Unstructured Light Wool Blazer</span>
+                                <span class="text-inverse-primary text-[10px]">Loro Piana 240g/m² Tropical Weave</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- نقطة تفاعلية 2: البنطلون -->
+                    <div class="absolute top-[62%] left-[40%]">
+                        <div class="relative group/pin">
+                            <button class="w-7 h-7 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary flex items-center justify-center shadow-md hover:scale-110 transition-transform"><span class="w-2 h-2 rounded-full bg-secondary"></span></button>
+                            <div class="hidden group-hover/pin:flex absolute left-8 top-0 bg-primary text-on-primary px-3 py-1.5 rounded-lg shadow-xl font-label-sm text-label-sm whitespace-nowrap z-20 flex-col">
+                                <span class="font-medium">Single-Pleat Sand Chino Trousers</span>
+                                <span class="text-inverse-primary text-[10px]">100% Organic Giza Long-Staple Cotton</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- اسم اللوك (أسفل يسار الصورة) -->
+                    <div class="absolute bottom-5 left-5 bg-surface-container-lowest/90 backdrop-blur-md px-4 py-2 rounded-xl shadow-sm">
+                        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest block">Curated Formula</span>
+                        <span class="font-headline-sm text-headline-sm text-primary">The Parisian Spring Transition</span>
+                    </div>
+
+                    <!-- شارة نسبة التطابق (أعلى يمين الصورة) -->
+                    <div class="absolute top-5 right-5 bg-surface-container-lowest/90 backdrop-blur-md px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
+                        <span class="material-symbols-outlined text-secondary text-sm">verified</span>
+                        <span class="font-label-sm text-label-sm text-primary">Thermal Match 98%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- لوحة الألوان تحت الصورة -->
+            <div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl shadow-sm">
+                <div class="flex items-center gap-3">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Harmonized Palette</span>
+                    <div class="flex items-center -space-x-1.5">
+                        <span class="w-6 h-6 rounded-full bg-[#B89B72] shadow-sm" title="Camel Hair Melange"></span>
+                        <span class="w-6 h-6 rounded-full bg-[#F4EFE6] shadow-sm border border-surface-variant" title="Off-White Poplin"></span>
+                        <span class="w-6 h-6 rounded-full bg-[#D5C7B2] shadow-sm" title="Sand Gabardine"></span>
+                        <span class="w-6 h-6 rounded-full bg-[#412E24] shadow-sm" title="Espresso Leather"></span>
+                        <span class="w-6 h-6 rounded-full bg-[#657763] shadow-sm" title="Sage Accent"></span>
+                    </div>
+                </div>
+                <span class="font-label-sm text-label-sm text-secondary font-medium">Naturally Pigmented &amp; Dye-free Wool</span>
+            </div>
+        </div>
+
+        <!-- 3.3.3 يمين: بطاقة التعريف بالموقع (What We Wear) -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+        <div class="bg-secondary-container/30 rounded-2xl p-6 relative overflow-hidden">
+        <div class="space-y-6">
+
+            <!-- عنوان البطاقة -->
+            <div class="border-b border-[#e5d8c9] pb-4">
+                <span class="text-xs uppercase tracking-widest text-[#a69b8d] font-semibold">Editorial Overview</span>
+                <h2 class="text-2xl font-serif font-bold text-[#34312d] mt-1">What We Wear</h2>
+                <p class="text-sm font-serif italic text-[#6d655a] mt-0.5">Your Wardrobe. Your Style. Your Weather.</p>
+            </div>
+
+            <!-- فقرة تعريفية -->
+            <div class="text-sm leading-relaxed text-[#514b43] space-y-3 font-sans">
+                <p>Getting dressed shouldn't be complicated. What We Wear is your personal AI-powered fashion stylist that helps you make the most of the clothes you already own.</p>
+                <p>Simply add your wardrobe items by uploading photos or selecting clothing categories. Our AI stylist, Éléonore, analyzes your clothing collection, understands your personal style, and combines your pieces into complete outfits based on the current weather, temperature, and your daily plans.</p>
+            </div>
+
+            <!-- كيف يعمل (4 خطوات) -->
+            <div class="pt-2">
+                <h3 class="text-xs uppercase tracking-widest text-[#a69b8d] font-semibold mb-3">How It Works</h3>
+                <div class="space-y-3">
+                    <div class="bg-white/70 p-3.5 rounded-xl border border-[#e5d8c9]/60"><span class="text-xs font-serif font-bold text-[#34312d]">01 — Build Your Digital Wardrobe</span><p class="text-xs text-[#6d655a] mt-1 leading-relaxed">Upload pictures of the clothes, shoes, and accessories you already own. Create your own digital closet and keep everything organized in one place.</p></div>
+                    <div class="bg-white/70 p-3.5 rounded-xl border border-[#e5d8c9]/60"><span class="text-xs font-serif font-bold text-[#34312d]">02 — Tell Us About Your Day</span><p class="text-xs text-[#6d655a] mt-1 leading-relaxed">Let us know where you're going, what you're doing, or how you want to feel. You can also simply ask for an outfit recommendation.</p></div>
+                    <div class="bg-white/70 p-3.5 rounded-xl border border-[#e5d8c9]/60"><span class="text-xs font-serif font-bold text-[#34312d]">03 — Get Your Perfect Outfit</span><p class="text-xs text-[#6d655a] mt-1 leading-relaxed">Éléonore considers the weather conditions, temperature, wind, humidity, and your personal preferences to create outfits using items from your own wardrobe.</p></div>
+                    <div class="bg-white/70 p-3.5 rounded-xl border border-[#e5d8c9]/60"><span class="text-xs font-serif font-bold text-[#34312d]">04 — Discover New Combinations</span><p class="text-xs text-[#6d655a] mt-1 leading-relaxed">Explore different looks, mix and match your clothes, and rediscover pieces you may have forgotten.</p></div>
+                </div>
+            </div>
+
+            <!-- المميزات -->
+            <div class="pt-2">
+                <h3 class="text-xs uppercase tracking-widest text-[#a69b8d] font-semibold mb-2">More Than Just Fashion</h3>
+                <ul class="text-xs space-y-2 text-[#514b43]">
+                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#8c9b8a] mt-1.5 shrink-0"></span><span><strong class="text-[#34312d]">Weather-Smart Styling:</strong> Outfits adapted to real-time weather conditions.</span></li>
+                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#8c9b8a] mt-1.5 shrink-0"></span><span><strong class="text-[#34312d]">Your Own Wardrobe:</strong> Recommendations based on clothes you actually own.</span></li>
+                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#8c9b8a] mt-1.5 shrink-0"></span><span><strong class="text-[#34312d]">Personalized Style:</strong> Suggestions that reflect your preferences, comfort, and lifestyle.</span></li>
+                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#8c9b8a] mt-1.5 shrink-0"></span><span><strong class="text-[#34312d]">Occasion-Based Looks:</strong> From university and work to casual outings and special events.</span></li>
+                    <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#8c9b8a] mt-1.5 shrink-0"></span><span><strong class="text-[#34312d]">AI Fashion Assistant:</strong> Chat with Éléonore and get personalized styling advice.</span></li>
+                </ul>
+            </div>
+
+            <!-- الخاتمة والاقتباس -->
+            <div class="border-t border-[#e5d8c9] pt-4 text-center">
+                <h4 class="text-sm font-serif font-bold text-[#34312d]">Dress Smarter. Feel Better. Wear What You Own.</h4>
+                <p class="text-xs text-[#6d655a] mt-1">Your wardrobe has more possibilities than you think. Let Éléonore help you discover them.</p>
+                <div class="mt-3 p-3 bg-[#fff2e2]/70 rounded-xl border border-[#e5d8c9]/50 text-xs text-[#514b43] italic">
+                    "Style begins with what you own. Upload your wardrobe. Tell us about your day. Let Éléonore create the perfect outfit for you and the weather."
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ------------------------------------------------------------
+     3.4 مخطط الأيام الثلاثة القادمة (3 بطاقات)
+         لتعديل بطاقة: غيّر الصورة (img src) / الحرارة / العنوان / الوصف
+     ------------------------------------------------------------ -->
+<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 mb-20">
+
+    <!-- عنوان القسم -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-surface-container-high gap-4">
+        <div>
+            <div class="flex items-center gap-2 mb-1"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">3-Day Horizon Planner</span></div>
+            <h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Anticipatory Outfit Trajectory</h2>
+        </div>
+        <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">Predictive styling calibrated ahead of upcoming meteorological shifts. Outfits dynamically adapt as forecasts refine.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- بطاقة اليوم 1: بكرة (Wednesday) -->
+        <div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0_4px_24px_rgba(52,49,45,0.04)] flex flex-col group hover:shadow-[0_8px_32px_rgba(52,49,45,0.08)] transition-all">
+            <div class="relative w-full overflow-hidden bg-surface-container aspect-[4/5]">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Linen ensemble" src="./image/ou2.png">
+                <div class="absolute top-3 left-3 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1 rounded-full text-primary font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm"><span class="material-symbols-outlined text-secondary text-sm">wb_sunny</span><span>22°C · Clear Radiant Sun</span></div>
+                <div class="absolute bottom-3 right-3 bg-primary/80 backdrop-blur-md text-on-primary font-label-sm text-label-sm px-2.5 py-1 rounded-full">UV Index 6</div>
+            </div>
+            <div class="p-6 flex flex-col flex-grow justify-between gap-4">
+                <div>
+                    <div class="flex items-center justify-between mb-1.5"><span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Tomorrow · Wednesday</span><span class="font-label-sm text-label-sm text-on-surface-variant">Low: 14°C / High: 22°C</span></div>
+                    <h4 class="font-headline-sm text-headline-sm text-primary mb-2">Linen Tailoring &amp; Woven Mules</h4>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Maximum solar exposure calls for open-weave European flax linen with elevated thermal release. Shield eyes with polarized UV optics.</p>
+                </div>
+                <div class="pt-4 border-t border-surface-container flex items-center justify-between">
+                    <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span></div>
+                    <a class="font-label-md text-label-md text-primary hover:text-secondary flex items-center gap-1 transition-colors" href="#"><span>View Fit</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة اليوم 2: Thursday (مطر) -->
+        <div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0_4px_24px_rgba(52,49,45,0.04)] flex flex-col group hover:shadow-[0_8px_32px_rgba(52,49,45,0.08)] transition-all">
+            <div class="relative w-full overflow-hidden bg-surface-container aspect-[4/5]">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Rainy day ensemble" src="./image/out4.jpg">
+                <div class="absolute top-3 left-3 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1 rounded-full text-primary font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm"><span class="material-symbols-outlined text-secondary text-sm">rainy</span><span>16°C · Intermittent Showers</span></div>
+                <div class="absolute bottom-3 right-3 bg-error-container text-on-error-container font-label-sm text-label-sm px-2.5 py-1 rounded-full">Precip 68%</div>
+            </div>
+            <div class="p-6 flex flex-col flex-grow justify-between gap-4">
+                <div>
+                    <div class="flex items-center justify-between mb-1.5"><span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Thursday · Rain Advisory</span><span class="font-label-sm text-label-sm text-on-surface-variant">Low: 12°C / High: 16°C</span></div>
+                    <h4 class="font-headline-sm text-headline-sm text-primary mb-2">Technical Gabardine &amp; Cashmere</h4>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Membrane-backed cotton gabardine repels sudden precipitation while the inner ultra-fine cashmere regulates core body temperature against damp chill.</p>
+                </div>
+                <div class="pt-4 border-t border-surface-container flex items-center justify-between">
+                    <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span></div>
+                    <a class="font-label-md text-label-md text-primary hover:text-secondary flex items-center gap-1 transition-colors" href="#"><span>View Fit</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة اليوم 3: Friday (طقس مثالي) -->
+        <div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0_4px_24px_rgba(52,49,45,0.04)] flex flex-col group hover:shadow-[0_8px_32px_rgba(52,49,45,0.08)] transition-all">
+            <div class="relative w-full overflow-hidden bg-surface-container aspect-[4/5]">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Weekend casual look" src="./image/out6.jpg">
+                <div class="absolute top-3 left-3 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1 rounded-full text-primary font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm"><span class="material-symbols-outlined text-secondary text-sm">air</span><span>20°C · Mild River Breeze</span></div>
+                <div class="absolute bottom-3 right-3 bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-2.5 py-1 rounded-full">Ideal Climate</div>
+            </div>
+            <div class="p-6 flex flex-col flex-grow justify-between gap-4">
+                <div>
+                    <div class="flex items-center justify-between mb-1.5"><span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Friday · Approaching Weekend</span><span class="font-label-sm text-label-sm text-on-surface-variant">Low: 13°C / High: 20°C</span></div>
+                    <h4 class="font-headline-sm text-headline-sm text-primary mb-2">Architectural Twill &amp; Selvedge</h4>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Sturdy garment-dyed twill offers effortless tactile structure for after-work outdoor gatherings along the Seine.</p>
+                </div>
+                <div class="pt-4 border-t border-surface-container flex items-center justify-between">
+                    <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span></div>
+                    <a class="font-label-md text-label-md text-primary hover:text-secondary flex items-center gap-1 transition-colors" href="#"><span>View Fit</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ------------------------------------------------------------
+     3.5 قسم الدعوة للإجراء (CTA): زرّين (Consult AI Stylist / Catalog New Piece)
+     ------------------------------------------------------------ -->
+<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 mb-20">
+<div class="bg-primary text-on-primary rounded-3xl p-8 lg:p-14 relative overflow-hidden shadow-2xl">
+    <div class="absolute -left-20 -bottom-20 w-96 h-96 rounded-full bg-secondary/20 blur-3xl pointer-events-none"></div>
+    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+        <!-- النص (يسار) -->
+        <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center gap-2 text-secondary-fixed"><span class="material-symbols-outlined text-base">auto_awesome</span><span class="font-label-sm text-label-sm uppercase tracking-widest font-semibold">Personalized Intelligent Curation</span></div>
+            <h2 class="font-headline-lg text-headline-lg text-on-primary tracking-tight">Tailor recommendations to your closet’s exact materiality.</h2>
+            <p class="font-body-lg text-body-lg text-inverse-primary max-w-xl">Upload new wardrobe additions or consult your private AI stylist for upcoming destination trips, climate anomalies, and dress-code demands.</p>
+        </div>
+
+        <!-- الأزرار (يمين) -->
+        <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-4">
+            <a class="flex items-center justify-between p-5 rounded-2xl bg-surface-container-lowest/10 hover:bg-surface-container-lowest/15 backdrop-blur-md transition-all group" data-path="stylist" href="#">
+                <div class="flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center text-on-secondary shadow-md"><span class="material-symbols-outlined text-2xl">chat_bubble</span></span>
+                <div><span class="font-headline-sm text-headline-sm text-on-primary block group-hover:text-secondary-fixed transition-colors">Consult AI Stylist</span><span class="font-body-sm text-body-sm text-inverse-primary">Ask conversational styling queries</span></div></div>
+                <span class="material-symbols-outlined text-inverse-primary group-hover:text-on-primary group-hover:translate-x-1 transition-all">arrow_forward</span>
+            </a>
+            <a class="flex items-center justify-between p-5 rounded-2xl bg-surface-container-lowest/10 hover:bg-surface-container-lowest/15 backdrop-blur-md transition-all group" data-path="wardrobe" href="#">
+                <div class="flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-surface-container-lowest/20 flex items-center justify-center text-on-primary shadow-md"><span class="material-symbols-outlined text-2xl">add_a_photo</span></span>
+                <div><span class="font-headline-sm text-headline-sm text-on-primary block group-hover:text-secondary-fixed transition-colors">Catalog New Piece</span><span class="font-body-sm text-body-sm text-inverse-primary">Instant fabric &amp; thermal tag extraction</span></div></div>
+                <span class="material-symbols-outlined text-inverse-primary group-hover:text-on-primary group-hover:translate-x-1 transition-all">arrow_forward</span>
+            </a>
+        </div>
+    </div>
+</div>
+</section>
+
+</div>
+</main>
+
+
+<!-- ============================================================
+     4) FOOTER  —  الشريط السفلي
+     ============================================================ -->
+<footer class="w-full bg-surface-container py-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex flex-col items-center md:items-start gap-1">
+            <span class="font-headline-sm text-headline-sm text-primary">What We Wear</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant">© 2026 What We Wear. Mindful Wardrobe &amp; Meteorological Aesthetics.</span>
+        </div>
+        <div class="flex items-center gap-6 font-label-md text-label-md text-on-surface-variant">
+            <a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
+            <a class="hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+            <a class="hover:text-on-surface transition-colors" href="#">Thermal Index</a>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ============================================================
+     5) JAVASCRIPT  —  بيانات الدول/المدن + منطق الطقس والأزرار
+     ============================================================ -->
+<script>
+
+/* ------------------------------------------------------------
+   5.1 البيانات: الدول والمدن
+   ------------------------------------------------------------
+   صيغة الدولة:
+   [المفتاح, العلم, الاسم, الشارة, [حرارة, أدنى, أعلى, رياح km/h, اتجاه الرياح, مطر%, UV, رطوبة%], "المدن"]
+
+   صيغة المدينة (كل التعديلات اختيارية، بالترتيب):
+   "الاسم|فرق الحرارة|فرق الرطوبة|فرق المطر|فرق الرياح"
+   مثال: "Aqaba|10|-17|-22" = العقبة أدفأ بـ10 درجات، أقل رطوبة بـ17، أقل مطر بـ22
+   ------------------------------------------------------------ */
+
+// تجميع الدول بمجموعات (بتظهر كعناوين بالقائمة المنسدلة)
+const GROUPS=[
+ {t:"Levant",k:["jordan","palestine","syria","lebanon"]},
+ {t:"Gulf States",k:["saudi","uae","kuwait","qatar","bahrain","oman","yemen"]},
+ {t:"North Africa",k:["egypt","libya","tunisia","algeria","morocco","mauritania","sudan"]},
+ {t:"Iraq & Horn of Africa",k:["iraq","somalia","djibouti","comoros"]},
+ {t:"International",k:["turkey","france","uk","italy","spain","germany","usa","japan"]}
+];
+
+// بيانات الدول (أضف دولة جديدة هون + أضف مفتاحها بـ GROUPS فوق)
+const RAW=[
+["jordan","🇯🇴","Jordan","MENA",[12,6,16,14,"W",25,3,62],"Amman,Irbid|-1,Zarqa|1,Aqaba|10|-17|-22,Salt|-1,Madaba,Jerash|-1,Ajloun|-3,Karak|-2,Tafilah|-3,Ma'an|-1|-8,Mafraq|-1|-10|-12|5,Ramtha|-1,Sahab|1,Fuheis,Russeifa|1,Deir Alla|7,Southern Shuneh|8|-5,Northern Ghor|8"],
+["palestine","🇵🇸","Palestine","MENA",[12,6,16,13,"W",30,3,64],"Jerusalem|-1,Ramallah|-1,Al-Bireh|-1,Nablus,Hebron|-2,Bethlehem|-1,Jenin|1,Tulkarm|3,Qalqilya|3,Salfit,Jericho|9|-15|-20,Gaza|6|8,Khan Younis|6|6,Rafah|6|6,Deir al-Balah|6|8,Jabalia|6|8,Beit Lahia|6|8"],
+["syria","🇸🇾","Syria","MENA",[10,4,15,13,"W",35,3,62],"Damascus,Aleppo|-2,Homs,Hama,Latakia|6|12|10,Tartus|6|12|10,Idlib|-2,Daraa|1,As-Suwayda|-3,Deir ez-Zor|1|-15|-15,Raqqa|0|-10,Al-Hasakah|-1|-10,Qamishli|-1|-10,Baniyas|6|12,Jableh|6|12"],
+["lebanon","🇱🇧","Lebanon","MENA",[17,12,20,14,"W",40,3,70],"Beirut|1,Tripoli,Sidon|1,Tyre|1,Zahle|-6|-10,Jounieh|1,Byblos|1,Baalbek|-7|-12,Nabatieh,Aley|-5,Chouf|-5,Bint Jbeil,Zgharta|-1,Batroun"],
+["saudi","🇸🇦","Saudi Arabia","GCC",[20,11,26,13,"N",3,5,40],"Riyadh|-3,Jeddah|7|20|2|3,Mecca|9|5,Medina|2,Dammam|-1|15,Khobar|-1|15,Dhahran|-1|15,Taif|-7|5|8,Abha|-8|15|10,Khamis Mushait|-8|12|10,Tabuk|-4|-5,Hail|-6,Buraidah|-5,Unaizah|-5,Jazan|9|25|3,Najran|1|-5,Yanbu|6|20|0|3,Jubail|-1|15,Al-Ahsa|-1,Qatif|-1|15,Hafar Al-Batin|-4,Arar|-8,Sakaka|-7,Al-Baha|-8|10|8,Al-Qunfudhah|8|20,Al-Kharj|-3,Dawadmi|-4,Ar Rass|-5"],
+["uae","🇦🇪","UAE","GCC",[26,19,29,11,"NE",3,5,58],"Abu Dhabi,Dubai,Sharjah,Ajman,Al Ain|-1|-15,Ras Al Khaimah|-1,Fujairah|0|0|5,Umm Al Quwain,Khor Fakkan,Kalba,Dibba Al-Fujairah,Al Dhaid|-1,Madinat Zayed"],
+["kuwait","🇰🇼","Kuwait","GCC",[17,10,21,15,"NW",5,3,50],"Kuwait City,Hawalli,Salmiya,Farwaniya,Jahra|-1|-5,Ahmadi,Fahaheel,Mangaf,Mubarak Al-Kabeer,Sabah Al-Salem"],
+["qatar","🇶🇦","Qatar","GCC",[24,17,27,15,"NE",2,5,62],"Doha,Al Rayyan|-1,Al Wakrah,Al Khor,Lusail,Al Shahaniya|-1|-5,Umm Salal|-1|-5,Dukhan,Mesaieed,Al Ruwais"],
+["bahrain","🇧🇭","Bahrain","GCC",[23,17,26,14,"N",3,4,64],"Manama,Muharraq,Riffa,Hamad Town,Isa Town,Sitra,Jidhafs,Aali,Budaiya,Hidd"],
+["oman","🇴🇲","Oman","GCC",[25,18,29,10,"NE",3,5,58],"Muscat,Salalah|2|10,Sohar,Nizwa|-2|-10,Sur|1,Ibri|-1|-10,Buraimi|-1|-10,Rustaq|-1,Barka,Seeb,Saham,Shinas,Khasab,Ibra|-1,Adam|-1|-10,Haima|-2|-10"],
+["yemen","🇾🇪","Yemen","GCC",[22,13,28,10,"W",5,6,45],"Sanaa|-7,Aden|6|20,Taiz|-3,Hodeidah|8|25,Mukalla|4|20,Ibb|-5|10,Dhamar|-6,Seiyun|3|-10,Marib|2,Saada|-5,Zinjibar|5|15,Lahij|5,Ataq|3,Ghaydah|4|15,Hajjah|-2"],
+["egypt","🇪🇬","Egypt","MENA",[20,12,23,14,"N",8,4,55],"Cairo,Alexandria|-2|15|20|6,Giza,Sharm El-Sheikh|4|-10,Hurghada|3|-5,Luxor|4|-20|-8,Aswan|6|-25|-8,Port Said|-1|12|12,Suez|1,Ismailia,Mansoura|-1|8,Tanta|-1,Zagazig|-1,Shibin El Kom|-1,Banha,Damietta|-2|12|12,Fayoum|1,Beni Suef|1,Minya|2,Asyut|3,Sohag|3,Qena|4,Arish|-2|10|12,Marsa Matruh|-2|5|15|3,Kafr El-Sheikh|-2|8,Damanhur|-2|8|10,6th of October City|1,10th of Ramadan City"],
+["libya","🇱🇾","Libya","MENA",[17,9,21,15,"N",25,4,60],"Tripoli|0|10,Benghazi|0|5|10,Misrata,Al Bayda|-4|5|15,Tobruk,Sabha|1|-25|-20,Sirte,Zliten,Derna|0|5|10,Gharyan|-3,Khoms,Zawiya,Ajdabiya,Kufra|2|-25|-20,Murzuq|1|-25|-20"],
+["tunisia","🇹🇳","Tunisia","MENA",[14,8,17,16,"NW",40,3,70],"Tunis,Sfax|1,Sousse|1,Kairouan,Bizerte|-1,Gabès|2|-5|-10,Gafsa|1|-10|-15,Monastir|1,Mahdia|1,Nabeul,Hammamet,Djerba|2,Tozeur|3|-20|-30,Tataouine|2|-15|-25,El Kef|-3|0|5,Siliana|-3"],
+["algeria","🇩🇿","Algeria","MENA",[14,7,18,14,"NW",30,3,62],"Algiers|0|5|10,Oran|1,Constantine|-4,Annaba|0|5|10,Setif|-6|0|5,Batna|-5,Blida|-1,Tizi Ouzou|-2|0|10,Bejaia,Tlemcen|-1,Biskra|3|-15|-20,Chlef,Tiaret|-4,Skikda,Jijel,Mostaganem,Ouargla|4|-25|-25,Ghardaia|3|-20|-25,Adrar|5|-25|-25,Tamanrasset|4|-25|-25"],
+["morocco","🇲🇦","Morocco","MENA",[17,9,20,14,"W",35,3,68],"Rabat,Casablanca,Marrakech|1|-15|-15,Fes|-2,Tangier|-1|0|0|6,Agadir|2|-5|-15,Meknes|-3,Oujda|-1,Tetouan|-1,Kenitra,Sale,El Jadida,Safi,Beni Mellal|-1,Nador,Laayoune|3|5|-25|6,Ouarzazate|1|-25|-25,Essaouira|0|0|0|8,Khouribga|-2,Chefchaouen|-3|5|15"],
+["mauritania","🇲🇷","Mauritania","MENA",[27,19,32,15,"NE",2,6,35],"Nouakchott|-3|25,Nouadhibou|-5|25,Kaédi|2,Rosso|1,Atar|1|-10,Zouérat,Kiffa|2,Tidjikja|1,Aioun|2,Aleg|1,Néma|2,Sélibaby|2"],
+["sudan","🇸🇩","Sudan","MENA",[31,20,36,10,"N",1,8,20],"Khartoum,Omdurman,Khartoum North,Port Sudan|-3|35,Kassala,Gedaref,Wad Madani,Sennar,El Obeid|-1,Nyala|-2|0|5,El Fasher|-2,Dongola|-1|-5,Atbara,Kosti,Rabak,Damazin|-1|15,Kadugli|-2"],
+["iraq","🇮🇶","Iraq","MENA",[14,6,19,11,"NW",20,3,58],"Baghdad,Basra|3|10,Mosul|-2,Erbil|-2,Najaf|1,Karbala,Sulaymaniyah|-4|5|15,Duhok|-4|5|15,Kirkuk|-1,Nasiriyah|2,Amarah|2,Kut|1,Hillah|1,Ramadi,Fallujah,Tikrit,Samarra,Diwaniyah|1,Samawah|2"],
+["somalia","🇸🇴","Somalia","MENA",[29,24,32,18,"E",10,8,70],"Mogadishu,Hargeisa|-4|-10,Bosaso|1|-10|0|8,Kismayo,Baidoa,Galkayo|-1,Berbera|1,Burao|-5,Beledweyne,Jowhar,Afgooye"],
+["djibouti","🇩🇯","Djibouti","MENA",[27,22,30,17,"NE",3,8,65],"Djibouti City,Ali Sabieh|-3,Tadjoura,Obock|1,Dikhil|-1,Arta|-4,Holhol|0|-10"],
+["comoros","🇰🇲","Comoros","MENA",[28,23,30,12,"E",55,8,80],"Moroni,Mutsamudu,Fomboni,Domoni,Tsimbeo,Mitsamiouli|-1,Foumbouni"],
+["turkey","🇹🇷","Turkey","EU",[9,4,13,15,"NE",45,2,72],"Istanbul|0|5|10|5,Ankara|-5|-5|-15,Izmir|5,Antalya|9|-5|-15"],
+["france","🇫🇷","France","EU",[7,3,10,15,"SW",40,1,82],"Paris,Lyon|-1|3,Marseille|5|-15|-25|13,Nice|6|-10|-20"],
+["uk","🇬🇧","United Kingdom","UK",[7,4,10,21,"SW",52,1,82],"London,Edinburgh|-2|0|5|4,Manchester|-1|2|5"],
+["italy","🇮🇹","Italy","EU",[9,4,13,10,"S",25,2,75],"Milan|-4|8|-5,Rome|3|-5|-5,Florence"],
+["spain","🇪🇸","Spain","EU",[11,5,16,11,"N",12,2,65],"Madrid|-1|-10,Barcelona|2|0|5|3"],
+["germany","🇩🇪","Germany","EU",[2,-2,5,13,"W",35,1,85],"Berlin,Munich|-1|-3"],
+["usa","🇺🇸","USA","US",[5,1,8,22,"NW",20,2,60],"New York,Los Angeles|13|-10|-15|-12,Chicago|-6|5|10|6"],
+["japan","🇯🇵","Japan","ASIA",[10,4,14,10,"S",10,3,50],"Tokyo,Kyoto|-1|10|5"]
+];
+
+// تحويل RAW إلى كائن DATA (لا تعدّل هذا الجزء)
+const DATA={};
+RAW.forEach(r=>DATA[r[0]]={flag:r[1],en:r[2],badge:r[3],b:r[4],cities:r[5].split(",").map(s=>{const p=s.split("|");return{n:p[0],dt:+p[1]||0,dh:+p[2]||0,dp:+p[3]||0,dw:+p[4]||0}})});
+
+
+/* ------------------------------------------------------------
+   5.2 دوال مساعدة
+   ------------------------------------------------------------ */
+const DIRS={N:"Northerly",S:"Southerly",E:"Easterly",W:"Westerly",NE:"North-easterly",NW:"North-westerly",SE:"South-easterly",SW:"South-westerly"};
+const $=id=>document.getElementById(id);                      // اختصار getElementById
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));                  // تحديد قيمة بين حدّين
+const hash=s=>[...s].reduce((a,c)=>a+c.charCodeAt(0),0);      // رقم ثابت من اسم المدينة (اختلافات بسيطة بالقيم)
+
+
+/* ------------------------------------------------------------
+   5.3 حساب الطقس لمدينة معيّنة (من بيانات الدولة + تعديلات المدينة)
+   ------------------------------------------------------------ */
+function calc(k,c){
+ const b=DATA[k].b,h=hash(c.n);
+ const t=b[0]+c.dt+(h%3-1),lo=b[1]+c.dt,hi=b[2]+c.dt+(h%3-1);
+ const w=Math.max(5,b[3]+c.dw+(h%5-2)),p=cl(b[5]+c.dp+(h%9-4)*2,0,95),uv=b[6],hu=cl(b[7]+c.dh+(h%7-3),10,95);
+ let cond,icon;
+ if(hu>=85&&t<10){cond="Foggy";icon="foggy"}
+ else if(p>=50){cond="Rainy";icon="rainy"}
+ else if(w>=24){cond="Windy";icon="air"}
+ else if(p>=30){cond="Cloudy";icon="cloud"}
+ else if(p>=15){cond="Partly Cloudy";icon="partly_cloudy_day"}
+ else{cond="Sunny";icon="wb_sunny"}
+ return{t,lo,hi,w,d:b[4],p,uv,hu,cond,icon};
+}
+
+// توصية اللباس حسب الحرارة (عدّل النصوص والحدود من هون)
+function tier(t){
+ if(t<8)  return{c:"Heavy Layers",cl:"Insulated & Wind-Proof",a:"Thermal base, wool coat, scarf and closed shoes. Insulate against the cold and the wind."};
+ if(t<17) return{c:"Layered",cl:"Breeze-Shielded",a:"Layering advised for dynamic transit between shaded narrow streets and exposed plaza sunshine. Breathable natural fibers recommended."};
+ if(t<25) return{c:"Light Layers",cl:"Breathable",a:"A light jacket over a cotton shirt works all day. Easy to remove as the afternoon warms."};
+ if(t<32) return{c:"Light & Airy",cl:"Sun-Protected",a:"Open-weave linen or cotton in light colors. Sunglasses and sun protection recommended."};
+ return{c:"Minimal",cl:"Heat-Ready",a:"Ultra-light loose layers, a hat and plenty of water. Avoid dark colors."};
+}
+
+// نصوص الوصف تحت الأرقام
+const uvL=u=>u<3?"Low Exposure":u<6?"Moderate Filter":u<8?"High Exposure":"Very High";
+const humL=h=>h<35?"Dry Air":h<65?"Optimal Comfort":"Humid";
+const pL=p=>p<20?"Dry Probability":p<50?"Possible Showers":"Rain Likely";
+
+
+/* ------------------------------------------------------------
+   5.4 تطبيق مدينة على الصفحة (بيحدّث البانر كامل + الزر)
+   ------------------------------------------------------------ */
+let cur=null;   // المدينة الحالية {k: الدولة, i: رقم المدينة}
+const menu=$("locationMenu"),chev=$("locationChevron"),btn=$("locationBtn"),list=$("cityScroll"),open={jordan:true};
+
+function closeMenu(){menu.classList.add("hidden");chev.style.transform="rotate(0deg)"}
+
+function applyCity(k,i){
+ const C=DATA[k],c=C.cities[i],x=calc(k,c),T=tier(x.t);cur={k,i};
+ const feels=x.t-(x.w>=20?2:x.w>=12?1:0)+(x.hu>70&&x.t>27?2:0);
+
+ // الزر العلوي
+ $("activeLocationText").textContent=c.n+", "+C.en;
+ $("activeRegionBadge").textContent=C.badge;
+ $("activeSubLocationText").textContent="City Centre";
+
+ // الحرارة وحالة الجو
+ $("ambientTemp").textContent=x.t+"°"; $("feelsLike").textContent=feels;
+ $("bannerIcon").textContent=x.icon; $("bannerCond").textContent=x.cond;
+ $("bannerDesc").textContent=`${DIRS[x.d]} breeze at ${x.w} km/h. Afternoon warmth peaks between 14:00 & 16:30.`;
+
+ // البطاقات الست
+ $("windMetric").textContent=x.w+" km/h"; $("windDir").textContent=x.d+" Vector";
+ $("precipVal").textContent=x.p+"%"; $("precipLbl").textContent=pL(x.p);
+ $("uvVal").textContent="Index "+x.uv; $("uvLbl").textContent=uvL(x.uv);
+ $("humVal").textContent=x.hu+"%"; $("humLbl").textContent=humL(x.hu);
+ $("arcVal").textContent=x.lo+"° → "+x.hi+"°"; $("swingVal").textContent="+"+(x.hi-x.lo)+"° Swing";
+ $("comfortVal").textContent=T.c; $("comfortLbl").textContent=T.cl;
+
+ // التوصية ورقم العقدة
+ $("directive").textContent=`${T.a} (${x.lo}°C – ${x.hi}°C)`;
+ $("nodeId").textContent="FortyGuard Atmospheric Grid: Node #"+(7000+hash(c.n)%900)+"-A";
+
+ // أنيميشن التغيير
+ const bn=$("weatherBanner");bn.classList.remove("fade");void bn.offsetWidth;bn.classList.add("fade");
+
+ closeMenu();renderList($("locationSearchInput").value);
+}
+
+
+/* ------------------------------------------------------------
+   5.5 رسم القائمة المنسدلة (دول ← مدن) مع البحث
+   ------------------------------------------------------------ */
+function renderList(q=""){
+ q=q.trim().toLowerCase();let h="";
+ GROUPS.forEach(G=>{
+  let gh="";
+  G.k.forEach(k=>{
+   const C=DATA[k],all=C.cities.map((c,i)=>({c,i}));
+   const countryHit=!q||C.en.toLowerCase().includes(q);
+   const hits=all.filter(({c})=>c.n.toLowerCase().includes(q));
+   if(!countryHit&&!hits.length)return;
+   const show=countryHit?all:hits,isOpen=q?true:!!open[k],active=cur&&cur.k===k;
+
+   // زر الدولة
+   gh+=`<div><button type="button" data-country="${k}" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between transition-colors ${active?'bg-surface-container-lowest text-primary shadow-sm border border-[#e5d8c9]':'text-on-surface-variant hover:bg-surface-container'}">
+    <div class="flex items-center gap-2 truncate"><span class="text-sm">${C.flag}</span><span class="truncate">${C.en}</span></div>
+    <div class="flex items-center gap-2"><span class="text-[10px] px-1.5 py-0.5 rounded-full ${active?'bg-secondary-container/60 text-secondary':'bg-surface-container-high text-on-surface-variant'} font-semibold">${C.cities.length}</span><span class="material-symbols-outlined text-base transition-transform" style="transform:rotate(${isOpen?180:0}deg)">expand_more</span></div></button>`;
+
+   // مدن الدولة (إذا مفتوحة)
+   if(isOpen){
+    gh+=`<div class="ml-5 pl-3 border-l-2 border-[#e5d8c9] my-1 space-y-0.5">`;
+    show.forEach(({c,i})=>{
+     const x=calc(k,c),sel=cur&&cur.k===k&&cur.i===i;
+     gh+=`<button type="button" data-k="${k}" data-i="${i}" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-surface-container flex items-center justify-between transition-colors ${sel?'bg-surface-container/60':''}">
+      <div><div class="font-medium text-primary text-xs">${c.n}</div><span class="text-[11px] text-on-surface-variant">${x.t}°C · ${x.cond}</span></div>
+      ${sel?'<span class="material-symbols-outlined text-secondary text-sm">check</span>':''}</button>`;
+    });
+    gh+=`</div>`;
+   }
+   gh+=`</div>`;
+  });
+  if(gh)h+=`<div class="text-[10px] font-semibold uppercase tracking-widest text-[#a69b8d] px-2 pt-3 pb-1">${G.t}</div>`+gh;
+ });
+ list.innerHTML=h||'<div class="p-6 text-center text-xs text-on-surface-variant">No results</div>';
+}
+
+
+/* ------------------------------------------------------------
+   5.6 أحداث القائمة (اختيار مدينة/دولة، بحث، فتح/إغلاق)
+   ------------------------------------------------------------ */
+list.addEventListener("click",e=>{
+ const cb=e.target.closest("[data-k]");
+ if(cb){applyCity(cb.dataset.k,+cb.dataset.i);return}
+ const kb=e.target.closest("[data-country]");
+ if(kb){const k=kb.dataset.country;open[k]=!open[k];renderList($("locationSearchInput").value)}
+});
+$("locationSearchInput").addEventListener("input",e=>renderList(e.target.value));
+btn.addEventListener("click",e=>{e.stopPropagation();const hd=menu.classList.toggle("hidden");chev.style.transform=hd?"rotate(0deg)":"rotate(180deg)"});
+$("locationClose").addEventListener("click",closeMenu);
+document.addEventListener("click",e=>{if(!menu.contains(e.target)&&!btn.contains(e.target))closeMenu()});
+
+
+/* ------------------------------------------------------------
+   5.7 أزرار اللوك: حفظ (Favorite) / تسجيل كلبسته اليوم / إعادة توليد
+   ------------------------------------------------------------ */
+
+// زر الحفظ (البوكمارك)
+const favBtn=$("favoriteBtn"),favIcon=$("favIcon");let isFav=false;
+favBtn.addEventListener("click",()=>{isFav=!isFav;
+ if(isFav){favIcon.textContent="bookmark";favIcon.style.fontVariationSettings="'FILL' 1";favBtn.classList.add("bg-secondary","text-on-secondary")}
+ else{favIcon.textContent="bookmark_border";favIcon.style.fontVariationSettings="'FILL' 0";favBtn.classList.remove("bg-secondary","text-on-secondary")}});
+
+// زر "Log as Worn Today"
+let isWorn=false;
+function logWornToday(){isWorn=!isWorn;const t=$("wearStatusText");
+ if(isWorn){t.textContent="Logged to Wardrobe History";t.parentElement.classList.replace("bg-primary","bg-secondary")}
+ else{t.textContent="Log as Worn Today";t.parentElement.classList.replace("bg-secondary","bg-primary")}}
+
+// زر "Regenerate Look" (حالياً بس أنيميشن دوران لمدة 0.8 ثانية)
+const regenBtn=$("regenerateBtn"),regenIcon=$("regenIcon");
+regenBtn.addEventListener("click",()=>{regenIcon.classList.add("animate-spin");regenBtn.disabled=true;setTimeout(()=>{regenIcon.classList.remove("animate-spin");regenBtn.disabled=false},800)});
+
+
+/* ------------------------------------------------------------
+   5.8 التشغيل الأولي: بتبدأ الصفحة بعمّان
+   ------------------------------------------------------------ */
+applyCity("jordan",0);
+</script>
+
+</body>
+</html>
